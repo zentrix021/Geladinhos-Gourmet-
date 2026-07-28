@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="pt-MZ" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geladinho Gourmet — Descubra se Este E-book é Para Si</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff1f3',
+                            100: '#ffe4e8',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            900: '#881337',
+                            gold: '#D4AF37',
+                            amber: '#f59e0b',
+                            dark: '#0f172a'
+                        }
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 40px -15px rgba(244, 63, 94, 0.15)',
+                        'luxury-lg': '0 30px 60px -12px rgba(15, 23, 42, 0.25)',
+                        'glow': '0 0 30px rgba(244, 63, 94, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilização Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animação Pulse Glow para os CTAs */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(244, 63, 94, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(244, 63, 94, 0.8); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2.5s infinite;
+        }
+
+        /* Animação Shimmer */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.25) 20%,
+                rgba(255, 255, 255, 0.5) 60%,
+                rgba(255, 255, 255, 0)
+            );
+            animation: shimmer 3s infinite;
+            content: '';
+        }
+
+        /* Barra de rolagem personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white pb-20 md:pb-0">
+
+    <!-- BANNER DE NOTIFICAÇÃO SUPERIOR -->
+    <div class="bg-gradient-to-r from-brand-900 via-brand-600 to-amber-600 text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center border-b border-white/10 flex justify-center items-center gap-2">
+        <span class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+        </span>
+        <span>Oportunidade Exclusiva em Moçambique: De <span class="line-through opacity-70">499 MT</span> por apenas <strong class="text-amber-300 font-bold">199 MT</strong></span>
+    </div>
+
+    <!-- CABEÇALHO DE NAVEGAÇÃO -->
+    <header class="sticky top-0 z-40 glass-dark border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-500 to-amber-400 flex items-center justify-center shadow-lg font-heading font-black text-xl text-white">
+                    G
+                </div>
+                <div>
+                    <span class="font-heading font-extrabold text-lg tracking-tight text-white block leading-none">Geladinho<span class="text-brand-400">Gourmet</span></span>
+                    <span class="text-[10px] text-slate-400 tracking-wider uppercase font-semibold">Edição Moçambique 🇲🇿</span>
+                </div>
+            </div>
+            
+            <a href="https://pay.lojou.app/p/vIg4x" target="_blank" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-white font-bold py-2 px-5 rounded-full text-xs transition duration-300 backdrop-blur-sm shadow-md">
+                <span>Comprar E-book (199 MT)</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO COM QUESTIONÁRIO LOGO NO INÍCIO -->
+    <section id="quiz" class="relative overflow-hidden pt-8 pb-16 md:py-16 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950">
+        
+        <!-- Iluminação de fundo -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto px-4 relative z-10">
+            
+            <!-- Título Principal -->
+            <div class="text-center space-y-4 mb-8">
+                <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-xs font-semibold text-brand-400 backdrop-blur-md">
+                    <span class="text-amber-400">★ ★ ★ ★ ★</span>
+                    <span class="text-slate-300">| Diagnóstico Rápido em 30 Segundos</span>
+                </div>
+
+                <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight text-white tracking-tight">
+                    Aprenda a Fazer <br />
+                    <span class="bg-gradient-to-r from-brand-400 via-rose-300 to-amber-300 bg-clip-text text-transparent">Geladinhos Gourmet</span> Irresistíveis
+                </h1>
+
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Responda às 3 perguntas rápidas abaixo para verificar se o e-book é ideal para si e libertar o acesso promocional por <strong>199 MT</strong>.
+                </p>
+            </div>
+
+            <!-- CARTÃO DO QUESTIONÁRIO INTERATIVO -->
+            <div class="glass-dark rounded-3xl p-6 sm:p-10 border-2 border-brand-500/30 shadow-luxury-lg relative overflow-hidden">
+                
+                <!-- Barra de Progresso -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                        <span id="quiz-step-label" class="font-bold text-brand-400">Passo 1 de 3</span>
+                        <span id="quiz-percent-label" class="font-mono text-amber-300">33%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-brand-500 to-amber-400 h-full w-1/3 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 1 -->
+                <div id="q1" class="quiz-step">
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-white mb-6">Você já fez geladinhos gourmet antes?</h3>
+                    <div class="space-y-3">
+                        <button onclick="nextQuizStep(1, 2, '66%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between group">
+                            <span>○ Sim, já fiz algumas vezes</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-600 group-hover:border-brand-400 group-hover:bg-brand-500/20"></span>
+                        </button>
+                        <button onclick="nextQuizStep(1, 2, '66%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between group">
+                            <span>○ Não, nunca fiz</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-600 group-hover:border-brand-400 group-hover:bg-brand-500/20"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 2 -->
+                <div id="q2" class="quiz-step hidden">
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-white mb-6">Qual é o seu objetivo principal?</h3>
+                    <div class="space-y-3">
+                        <button onclick="nextQuizStep(2, 3, '100%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Ganhar renda extra</span>
+                        </button>
+                        <button onclick="nextQuizStep(2, 3, '100%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Fazer para vender</span>
+                        </button>
+                        <button onclick="nextQuizStep(2, 3, '100%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Aprender novas receitas</span>
+                        </button>
+                        <button onclick="nextQuizStep(2, 3, '100%')" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Fazer para a família</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA 3 -->
+                <div id="q3" class="quiz-step hidden">
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-white mb-6">Quanto ajudaria aprender receitas que realmente vendem?</h3>
+                    <div class="space-y-3">
+                        <button onclick="showQuizResult()" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Pouco</span>
+                        </button>
+                        <button onclick="showQuizResult()" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Bastante</span>
+                        </button>
+                        <button onclick="showQuizResult()" class="w-full text-left bg-slate-800/80 hover:bg-slate-800 border border-white/10 hover:border-brand-500/50 p-4 sm:p-5 rounded-2xl text-slate-200 font-medium transition flex items-center justify-between">
+                            <span>○ Mudaria minha renda</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARTÃO DE RESULTADO ANIMADO & LINK DE CHECKOUT LIBERTADO -->
+                <div id="q-result" class="hidden text-center py-4">
+                    <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-500/30">
+                        ✓
+                    </div>
+                    
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1">Diagnóstico Concluído</span>
+                    <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-3">Parabéns!</h3>
+                    
+                    <p class="text-slate-200 text-sm sm:text-base max-w-md mx-auto mb-6 leading-relaxed">
+                        Com base nas suas respostas, o e-book <strong>Geladinho Gourmet</strong> é ideal para si.
+                    </p>
+
+                    <!-- Caixa de Preço Desbloqueada -->
+                    <div class="bg-slate-900/90 rounded-2xl p-6 border border-amber-400/30 mb-6 max-w-md mx-auto">
+                        <span class="text-xs text-slate-400 block uppercase">Preço Especial Liberado</span>
+                        <div class="flex items-center justify-center gap-2 my-2">
+                            <span class="text-slate-500 line-through text-sm">499 MT</span>
+                            <span class="font-heading font-black text-4xl text-amber-300">199 MT</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-400 font-medium">Acesso imediato após confirmação no checkout</p>
+                    </div>
+
+                    <!-- Botão Direto Para o Checkout Lojou -->
+                    <a href="https://pay.lojou.app/p/vIg4x" target="_blank" class="w-full shimmer-btn bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold text-lg py-4 px-8 rounded-2xl shadow-luxury hover:shadow-glow transition duration-300 flex items-center justify-center gap-3 animate-pulse-glow">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+                        <span>Quero Meu E-book Agora (199 MT)</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO DE BENEFÍCIOS -->
+    <section class="py-16 px-4 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-400 font-bold text-xs uppercase tracking-widest">O Que Vai Receber</span>
+                <h2 class="font-heading text-3xl font-extrabold text-white mt-2">
+                    Principais Benefícios do E-book
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Receitas Passo a Passo</h3>
+                    <p class="text-slate-400 text-sm">Instruções claras das proporções exatas para que os geladinhos fiquem perfeitos.</p>
+                </div>
+
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Ingredientes Fáceis de Encontrar</h3>
+                    <p class="text-slate-400 text-sm">Tudo à venda nos mercados e mercearias locais de Moçambique.</p>
+                </div>
+
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Receitas Gourmet Deliciosas</h3>
+                    <p class="text-slate-400 text-sm">Sabor intenso e cremoso que agrada a todas as idades.</p>
+                </div>
+
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Dicas Para Vender Mais</h3>
+                    <p class="text-slate-400 text-sm">Orientações simples para divulgar aos amigos, vizinhos e no WhatsApp.</p>
+                </div>
+
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Ideal Para Iniciantes</h3>
+                    <p class="text-slate-400 text-sm">Não precisa de experiência prévia na cozinha para começar.</p>
+                </div>
+
+                <div class="glass-dark p-6 rounded-3xl border border-white/10">
+                    <div class="text-2xl mb-3">✔</div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-1">Acesso Imediato</h3>
+                    <p class="text-slate-400 text-sm">Receba o e-book em PDF no seu telemóvel assim que confirmar o pagamento.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO CONTEÚDO / SABORES -->
+    <section class="py-16 px-4 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-400 font-bold text-xs uppercase tracking-widest">Variedade de Sabores</span>
+                <h2 class="font-heading text-3xl font-extrabold text-white mt-1">
+                    O Que Está Dentro do E-book
+                </h2>
+            </div>
+
+            <!-- Grelha de Sabores -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80" alt="Chocolate" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🍫 Chocolate</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=400&q=80" alt="Morango" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🍓 Morango</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=400&q=80" alt="Coco" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🥥 Coco</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Manga" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🥭 Manga</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80" alt="Maracujá" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🥭 Maracujá</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=80" alt="Oreo" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🍪 Oreo</h4>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/10 p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=400&q=80" alt="Nutella" class="w-full aspect-square object-cover rounded-xl mb-3">
+                    <h4 class="font-heading font-bold text-white text-base">🌰 Nutella</h4>
+                </div>
+
+                <div class="bg-gradient-to-br from-brand-900/40 to-amber-900/30 rounded-2xl border border-brand-500/30 p-4 flex flex-col justify-center items-center text-center">
+                    <span class="text-3xl mb-1">🎁</span>
+                    <h4 class="font-heading font-bold text-white text-sm">E Muitas Outras...</h4>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO BÓNUS -->
+    <section class="py-16 px-4 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Grátis Hoje</span>
+                <h2 class="font-heading text-3xl font-extrabold text-white mt-1">
+                    Bónus Especiais Incluídos
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <div class="bg-slate-800/80 rounded-3xl p-6 border border-white/10">
+                    <span class="bg-brand-500 text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase mb-4 inline-block">BÓNUS 1</span>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Segredos da Cremosidade</h3>
+                    <p class="text-slate-400 text-sm">Dicas para deixar os geladinhos sem pedaços de gelo duro.</p>
+                </div>
+
+                <div class="bg-slate-800/80 rounded-3xl p-6 border border-white/10">
+                    <span class="bg-amber-500 text-slate-950 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase mb-4 inline-block">BÓNUS 2</span>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Cálculo de Preço</h3>
+                    <p class="text-slate-400 text-sm">Como calcular o preço de venda justo em Meticais.</p>
+                </div>
+
+                <div class="bg-slate-800/80 rounded-3xl p-6 border border-white/10">
+                    <span class="bg-emerald-500 text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase mb-4 inline-block">BÓNUS 3</span>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Aumentar as Vendas</h3>
+                    <p class="text-slate-400 text-sm">Segredos simples para divulgar na sua comunidade e vender mais.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO COMPARATIVA -->
+    <section class="py-16 px-4 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl font-extrabold text-white">
+                    Porquê Ter o Guia?
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <div class="bg-red-950/20 rounded-3xl p-6 border border-red-500/20">
+                    <h3 class="font-heading font-bold text-xl text-red-400 mb-4">Sem o e-book</h3>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-red-400">❌</span> Erra receitas</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400">❌</span> Desperdiça ingredientes</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400">❌</span> Demora para aprender</li>
+                    </ul>
+                </div>
+
+                <div class="bg-emerald-950/20 rounded-3xl p-6 border border-emerald-500/30">
+                    <h3 class="font-heading font-bold text-xl text-emerald-400 mb-4">Com Geladinho Gourmet</h3>
+                    <ul class="space-y-3 text-slate-100 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400">✅</span> Receitas testadas</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400">✅</span> Passo a passo fácil</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400">✅</span> Aprende mais rápido</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO DE PERGUNTAS FREQUENTES -->
+    <section class="py-16 px-4 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl font-extrabold text-white">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                
+                <div class="glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
+                        <span>Recebo imediatamente?</span>
+                        <svg class="w-5 h-5 text-brand-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-slate-400 text-sm border-t border-white/5 pt-3">
+                        Sim! Assim que confirmar o pagamento de 199 MT no checkout do Lojou, o ficheiro em PDF fica disponível para leitura no seu telemóvel.
+                    </div>
+                </div>
+
+                <div class="glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
+                        <span>Funciona para iniciantes?</span>
+                        <svg class="w-5 h-5 text-brand-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-slate-400 text-sm border-t border-white/5 pt-3">
+                        Sim, qualquer pessoa consegue acompanhar as explicações passo a passo.
+                    </div>
+                </div>
+
+                <div class="glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
+                        <span>Posso acessar pelo celular?</span>
+                        <svg class="w-5 h-5 text-brand-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-slate-400 text-sm border-t border-white/5 pt-3">
+                        Sim! O e-book abre perfeitamente em qualquer telemóvel ou tablet.
+                    </div>
+                </div>
+
+                <div class="glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-white flex justify-between items-center focus:outline-none">
+                        <span>Quanto tempo tenho acesso?</span>
+                        <svg class="w-5 h-5 text-brand-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-slate-400 text-sm border-t border-white/5 pt-3">
+                        O acesso é vitalício. Guarde o PDF no seu telemóvel e consulte sempre que quiser.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECÇÃO FINAL DE ENCERRAMENTO -->
+    <section class="py-16 px-4 bg-gradient-to-b from-slate-950 to-slate-900 text-center border-t border-slate-800">
+        <div class="max-w-2xl mx-auto space-y-6">
+            <h2 class="font-heading text-3xl font-extrabold text-white">
+                Comece Hoje Mesmo a Fazer Geladinhos Gourmet
+            </h2>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-white/10 inline-block">
+                <span class="text-xs text-slate-400 block">Preço Especial</span>
+                <span class="text-slate-500 line-through text-sm">499 MT</span>
+                <span class="font-heading font-black text-4xl text-amber-300 block">199 MT</span>
+            </div>
+            <div>
+                <a href="https://pay.lojou.app/p/vIg4x" target="_blank" class="shimmer-btn bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 text-white font-extrabold text-base py-4 px-8 rounded-2xl shadow-luxury inline-flex items-center gap-2">
+                    <span>Quero Meu E-book Agora</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-950 text-slate-500 py-8 px-4 border-t border-slate-800 text-center text-xs">
+        <p class="text-slate-400 font-bold mb-1">Geladinho Gourmet Moçambique</p>
+        <p>&copy; 2026 Todos os direitos reservados. Ficheiro digital em PDF.</p>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DE WHATSAPP PARA SUPORTE -->
+    <a href="https://wa.me/258840000000?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20o%20checkout%20do%20E-book" target="_blank" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 bg-emerald-500 hover:bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-2xl z-50">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <!-- BARRA FIXA MOBILE PARA PAGAMENTO -->
+    <div class="fixed bottom-0 left-0 w-full glass-dark border-t border-white/10 p-3 z-40 md:hidden flex items-center justify-between gap-3 shadow-2xl">
+        <div>
+            <span class="text-[10px] text-slate-400 font-medium block">Preço Promocional</span>
+            <span class="text-lg font-black text-amber-300">199 <span class="text-xs font-normal">MT</span></span>
+        </div>
+        <a href="https://pay.lojou.app/p/vIg4x" target="_blank" class="flex-1 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-extrabold text-xs py-3 px-4 rounded-xl text-center shadow-lg">
+            Comprar E-book Agora
+        </a>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Lógica do Questionário Interativo
+        function nextQuizStep(current, next, percent) {
+            document.getElementById('q' + current).classList.add('hidden');
+            document.getElementById('q' + next).classList.remove('hidden');
+            
+            document.getElementById('quiz-progress').style.width = percent;
+            document.getElementById('quiz-step-label').textContent = 'Passo ' + next + ' de 3';
+            document.getElementById('quiz-percent-label').textContent = percent;
+        }
+
+        function showQuizResult() {
+            document.getElementById('q3').classList.add('hidden');
+            document.getElementById('q-result').classList.remove('hidden');
+            
+            document.getElementById('quiz-progress').style.width = '100%';
+            document.getElementById('quiz-step-label').textContent = 'Concluído';
+            document.getElementById('quiz-percent-label').textContent = '100%';
+        }
+
+        // Lógica do Acordeão FAQ
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
